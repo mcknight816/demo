@@ -1,0 +1,42 @@
+package com.bluntsoftware.demo.service;
+
+import com.bluntsoftware.demo.model.Review;
+import com.bluntsoftware.demo.repository.ReviewRepo;
+import org.springframework.stereotype.Service;
+import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+@Slf4j
+@Service
+public class ReviewService{
+
+  private final ReviewRepo repo;
+
+  public ReviewService(ReviewRepo repo) {
+    this.repo = repo;
+  }
+
+  public  Review save(Review item) {
+    return repo.save(item);
+  }
+
+  public void deleteById(String id) {
+      repo.deleteById(id);
+  }
+
+  public Optional<Review> findById(String id) {
+    return repo.findById(id);
+  }
+
+  public Iterable<Review> findAll() {
+    return repo.findAll();
+  }
+
+  public Page<Review> search(String term,Pageable pageable) {
+    log.info("create a filter in repo for search term {}",term);
+    return repo.findAll(pageable);
+  }
+}
